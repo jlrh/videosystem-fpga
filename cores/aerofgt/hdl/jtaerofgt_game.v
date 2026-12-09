@@ -8,8 +8,6 @@ module jtaerofgt_game(
 
 wire vblank_irq;
 
-wire rotate_active = ~status[2];
-
 jtaerofgt_main u_main(
     .rst          ( rst          ),
     .clk          ( clk          ),
@@ -116,7 +114,7 @@ jtaerofgt_video u_video(
     .scrolly0     ( scrolly0     ),
     .scrolly1     ( scrolly1     ),
 
-    .flip         ( ~dipsw[8] & ~rotate_active ),
+    .flip         ( ~dipsw[8]    ),
 
     .chr_addr     ( chr_addr     ),
     .chr_cs       ( chr_cs       ),
